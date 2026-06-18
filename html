@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Ribeiro Motorcycles</title>
+   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+   <style>
+       * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+       body { background-color: #fff; color: #000; position: relative; }
+
+       header {
+           display: flex; justify-content: space-between; align-items: center;
+           padding: 20px 50px; border-bottom: 2px solid #000;
+           position: sticky; top: 0; background: #fff; z-index: 100;
+       }
+
+       header img { height: 60px; width: auto; object-fit: contain; }
+
+       nav { display: flex; align-items: center; }
+
+       nav a {
+           margin-left: 30px;
+           text-decoration: none;
+           color: #000;
+           font-weight: 700;
+           transition: color 0.3s;
+       }
+
+       nav a:hover { color: #E10600; }
+
+       .cart-status {
+           margin-left: 30px;
+           background: #000;
+           color: #fff;
+           padding: 8px 15px;
+           font-weight: 700;
+           cursor: pointer;
+           border-radius: 5px;
+           transition: background 0.3s;
+       }
+       .cart-status:hover { background: #E10600; }
+
+       .hero {
+           display: flex; flex-direction: column; justify-content: center; align-items: center;
+           height: 70vh;
+           background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+           color: white;
+           text-shadow: 2px 2px 6px #000;
+           text-align: center;
+       }
+
+       .hero h1 { font-size: 3rem; margin-bottom: 20px; }
+       .hero p { font-size: 1.5rem; margin-bottom: 20px; }
+       
+       button, .btn-submit {
+           padding: 10px 30px;
+           font-size: 1rem;
+           font-weight: 700;
+           border: none;
+           background-color: #E10600;
+           color: white;
+           cursor: pointer;
+           transition: background 0.3s;
+       }
+       button:hover, .btn-submit:hover { background-color: #a00400; }
+
+       .section-title {
+           text-align: center;
+           margin-top: 50px;
+           font-size: 2rem;
+           text-transform: uppercase;
+           letter-spacing: 2px;
+       }
+
+       .products {
+           display: grid;
+           grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+           gap: 20px;
+           padding: 30px 50px 50px 50px;
+       }
+
+       .product-card {
+           border: 1px solid #000;
+           padding: 20px;
+           text-align: center;
+           transition: transform 0.3s, box-shadow 0.3s;
+           background: #fff;
+       }
+
+       .product-card:hover {
+           transform: translateY(-5px);
+           box-shadow: 0 10px 15px rgba(0,0,0,0.2);
+       }
+
+       .product-card img { 
+           width: 100%; 
+           height: 200px; 
+           object-fit: cover; 
+           margin-bottom: 15px; 
+       }
+       
+       .product-card h3 { margin-bottom: 10px; }
+       .product-card p { margin-bottom: 10px; color: #555; font-size: 0.9rem; }
+       .product-card .price { margin-bottom: 10px; font-size: 1.2rem; color: #E10600; }
+       .product-card button { width: 100%; margin-top: 10px; }
+
+       .cart-sidebar {
+           position: fixed; top: 0; right: -350px; width: 350px; height: 100%;
+           background: #fff; border-left: 2px solid #000; z-index: 1000;
+           box-shadow: -5px 0 15px rgba(0,0,0,0.3); padding: 20px;
+           display: flex; flex-direction: column; transition: right 0.3s ease;
+       }
+
+       .cart-sidebar.active { right: 0; }
+       .cart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid #000; padding-bottom: 10px; }
+       .cart-close { font-size: 1.5rem; cursor: pointer; font-weight: 700; }
+       .cart-items-list { flex-grow: 1; overflow-y: auto; list-style: none; margin-bottom: 20px; }
+       .cart-items-list li { padding: 10px 0; border-bottom: 1px dashed #ccc; display: flex; justify-content: space-between; }
+       .cart-total { font-weight: 700; font-size: 1.2rem; margin-bottom: 20px; display: flex; justify-content: space-between; }
+
+       .login-section {
+           max-width: 400px; margin: 50px auto; padding: 30px; border: 2px solid #000; text-align: center;
+       }
+       .login-section h2 { margin-bottom: 20px; font-size: 1.8rem; }
+       .form-group { margin-bottom: 15px; text-align: left; }
+       .form-group label { display: block; margin-bottom: 5px; font-weight: 700; }
+       .form-group input { width: 100%; padding: 10px; border: 1px solid #000; font-size: 1rem; }
+       .btn-submit { width: 100%; margin-top: 10px; }
+
+       footer { text-align: center; padding: 20px; border-top: 2px solid #000; margin-top: 50px; }
+
+       @media(max-width: 768px) {
+           header { flex-direction: column; padding: 20px; }
+           nav { margin-top: 15px; flex-wrap: wrap; justify-content: center; }
+           nav a, .cart-status { margin: 5px 10px; }
+           .hero h1 { font-size: 2rem; }
+           .hero p { font-size: 1.2rem; }
+       }
+   </style>
+</head>
+<body>
+
+   <header>
+       <img src="minha-logo.png" alt="Ribeiro Motorcycles">
+       <nav>
+           <a href="#">Home</a>
+           <a href="#motos-titulo">Motos</a>
+           <a href="#pecas-titulo">Peças e Equipamentos</a>
+           <a href="#login">Entrar</a>
+           <div class="cart-status" onclick="toggleCarrinho()">🛒 Carrinho: <span id="cart-count">0</span></div>
+       </nav>
+   </header>
+
+   <section class="hero">
+       <h1>Encontre sua moto perfeita</h1>
+       <p>As melhores motos, peças e equipamentos do mercado</p>
+       <button onclick="document.getElementById('motos-titulo').scrollIntoView({behavior: 'smooth'});">Ver Catálogo</button>
+   </section>
+
+   <h2 class="section-title" id="motos-titulo">Nossas Motos</h2>
+   <section class="products">
+       <div class="product-card">
+           <img src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=600&q=80" alt="Moto Esportiva Kawasaki Ninja">
+           <h3>Ninja Red Beast (650cc)</h3>
+           <p>Alta performance, tecnologia e a fúria das pistas nas ruas.</p>
+           <p class="price"><strong>R$ 47.500</strong></p>
+           <button onclick="adicionarAoCarrinho('Ninja Red Beast', 47500)">Adicionar ao Carrinho</button>
+       </div>
+       <div class="product-card">
+           <img src="https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?auto=format&fit=crop&w=600&q=80" alt="Moto Custom Chopper Cruiser">
+           <h3>Cruiser Onyx Custom</h3>
+           <p>Estilo clássico imponente, motor torcudo e conforto para viagens longas.</p>
+           <p class="price"><strong>R$ 89.900</strong></p>
+           <button onclick="adicionarAoCarrinho('Cruiser Onyx Custom', 89900)">Adicionar ao Carrinho</button>
+       </div>
+       <div class="product-card">
+           <img src="https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?auto=format&fit=crop&w=600&q=80" alt="Moto Naked 300cc">
+           <h3>Dark Knight 300cc</h3>
+           <p>A agilidade que você precisa para dominar o corredor e o dia a dia urbano.</p>
+           <p class="price"><strong>R$ 31.200</strong></p>
+           <button onclick="adicionarAoCarrinho('Dark Knight 300cc', 31200)">Adicionar ao Carrinho</button>
+       </div>
+   </section>
+
+   <h2 class="section-title" id="pecas-titulo">Peças e Equipamentos</h2>
+   <section class="products">
+       <div class="product-card">
+           <img src="https://images.unsplash.com/photo-1595348020949-87cdfbc44174?auto=format&fit=crop&w=600&q=80" alt="Capacete de Moto Esportivo">
+           <h3>Capacete Shoei Stealth</h3>
+           <p>Segurança máxima com casco em fibra de vidro e viseira anti-risco.</p>
+           <p class="price"><strong>R$ 3.400</strong></p>
+           <button onclick="adicionarAoCarrinho('Capacete Shoei Stealth', 3400)">Adicionar ao Carrinho</button>
+       </div>
+       <div class="product-card">
+           <img src="https://images.unsplash.com/photo-1609630875171-b1321377ee65?auto=format&fit=crop&w=600&q=80" alt="Escapamento Esportivo Akrapovic">
+           <h3>Escapamento Akrapovič Carbon</h3>
+           <p>Ronco encorpado esportivo de alta qualidade e ganho real de potência.</p>
+           <p class="price"><strong>R$ 6.800</strong></p>
+           <button onclick="adicionarAoCarrinho('Escapamento Akrapovic', 6800)">Adicionar ao Carrinho</button>
+       </div>
+       <div class="product-card">
+           <img src="https://images.unsplash.com/photo-1612444530582-fc66183b16f7?auto=format&fit=crop&w=600&q=80" alt="Luvas de Couro Alpinestars">
+           <h3>Luvas Alpinestars Racing</h3>
+           <p>Proteção rígida em carbono nos nós dos dedos e couro de alta resistência.</p>
+           <p class="price"><strong>R$ 590</strong></p>
+           <button onclick="adicionarAoCarrinho('Luvas Alpinestars', 590)">Adicionar ao Carrinho</button>
+       </div>
+   </section>
+
+   <div class="cart-sidebar" id="cart-sidebar">
+       <div class="cart-header">
+           <h2>Seu Carrinho</h2>
+           <span class="cart-close" onclick="toggleCarrinho()">&times;</span>
+       </div>
+       <ul class="cart-items-list" id="cart-items-list">
+           </ul>
+       <div class="cart-total">
+           <span>Total:</span>
+           <span id="cart-total-value">R$ 0</span>
+       </div>
+       <button style="width:100%" onclick="finalizarCompra()">Finalizar Pedido</button>
+   </div>
+
+   <section class="login-section" id="login">
+       <h2>Área do Cliente</h2>
+       <form onsubmit="fazerLogin(event)">
+           <div class="form-group">
+               <label for="email">E-mail:</label>
+               <input type="email" id="email" placeholder="seu@email.com" required>
+           </div>
+           <div class="form-group">
+               <label for="password">Senha:</label>
+               <input type="password" id="password" placeholder="Digite sua senha" required>
+           </div>
+           <button type="submit" class="btn-submit">Entrar / Enviar</button>
+       </form>
+   </section>
+
+   <footer>
+       &copy; 2026 Ribeiro Motorcycles. Todos os direitos reservados.
+   </footer>
+
+   <script>
+       let carrinho = [];
+       let totalValor = 0;
+
+       function adicionarAoCarrinho(nomeItem, precoItem) {
+           carrinho.push({ nome: nomeItem, preco: precoItem });
+           totalValor += precoItem;
+           
+           atualizarInterfaceCarrinho();
+           document.getElementById('cart-sidebar').classList.add('active');
+       }
+
+       function atualizarInterfaceCarrinho() {
+           document.getElementById('cart-count').innerText = carrinho.length;
+           
+           const listaHtml = document.getElementById('cart-items-list');
+           listaHtml.innerHTML = '';
+           
+           carrinho.forEach(item => {
+               const li = document.createElement('li');
+               li.innerHTML = `<span>${item.nome}</span> <span>R$ ${item.preco.toLocaleString('pt-BR')}</span>`;
+               listaHtml.appendChild(li);
+           });
+           
+           document.getElementById('cart-total-value').innerText = `R$ ${totalValor.toLocaleString('pt-BR')}`;
+       }
+
+       function toggleCarrinho() {
+           const sidebar = document.getElementById('cart-sidebar');
+           sidebar.classList.toggle('active');
+       }
+
+       function finalizarCompra() {
+           if(carrinho.length === 0) {
+               alert("Seu carrinho está vazio!");
+               return;
+           }
+           alert("Pedido processado com sucesso! Obrigado por comprar na Ribeiro Motorcycles.");
+           carrinho = [];
+           totalValor = 0;
+           atualizarInterfaceCarrinho();
+           toggleCarrinho();
+       }
+
+       function fazerLogin(event) {
+           event.preventDefault();
+           const email = document.getElementById('email').value;
+           alert("Login enviado com sucesso para o e-mail: " + email);
+       }
+   </script>
+
+</body>
+</html>
